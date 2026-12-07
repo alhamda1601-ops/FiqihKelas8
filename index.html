@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIQIH INTERAKTIF: BELAJAR SHALAT JUM'AT - Kelas VIII</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts: Poppins & Amiri -->
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --emerald-dark: #09422a;
+      --emerald-main: #0f6842;
+      --emerald-light: #e8f5ef;
+      --gold-main: #d4af37;
+      --gold-bright: #f7d560;
+      --gold-soft: rgba(247, 213, 96, 0.18);
+      --text-dark: #1f2937;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4f8f6;
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    /* Warna Utilitas Islami */
+    .bg-emerald {
+      background-color: var(--emerald-main) !important;
+    }
+
+    .text-emerald {
+      color: var(--emerald-main) !important;
+    }
+
+    .bg-gold {
+      background-color: var(--gold-bright) !important;
+    }
+
+    .bg-gold-soft {
+      background-color: var(--gold-soft) !important;
+    }
+
+    .text-gold {
+      color: var(--gold-bright) !important;
+    }
+
+    .btn-emerald {
+      background-color: var(--emerald-main);
+      border-color: var(--emerald-main);
+      color: #ffffff;
+    }
+
+    .btn-emerald:hover {
+      background-color: var(--emerald-dark);
+      border-color: var(--emerald-dark);
+      color: #ffffff;
+    }
+
+    .btn-outline-emerald {
+      border: 2px solid var(--emerald-main);
+      color: var(--emerald-main);
+    }
+
+    .btn-outline-emerald:hover {
+      background-color: var(--emerald-main);
+      color: #ffffff;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f7d560, #d4af37);
+      border: none;
+      color: #1a241e;
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #ffe074, #c59f27);
+      color: #111814;
+    }
+
+    .btn-outline-gold {
+      border: 1px solid var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
+    .btn-outline-gold:hover {
+      background-color: var(--gold-bright);
+      color: var(--emerald-dark);
+    }
+
+    /* Navbar */
+    .islamic-navbar {
+      background: linear-gradient(90deg, var(--emerald-dark), var(--emerald-main));
+      border-bottom: 3px solid var(--gold-main);
+    }
+
+    .navbar-nav .nav-link {
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 500;
+      border-radius: 8px;
+      padding: 0.5rem 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: var(--gold-bright);
+    }
+
+    /* Hero Section */
+    .hero-card {
+      background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald-main) 65%, #168555 100%);
+      border-bottom: 5px solid var(--gold-main);
+    }
+
+    /* Feature Cards di Beranda */
+    .feature-card {
+      cursor: pointer;
+      border-radius: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 24px rgba(15, 104, 66, 0.15) !important;
+    }
+
+    .icon-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background-color: var(--emerald-light);
+      color: var(--emerald-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    /* Badge Section */
+    .section-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald-main), var(--emerald-dark));
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    /* Alert & Arab Box */
+    .alert-emerald {
+      background-color: var(--emerald-light);
+      color: var(--emerald-dark);
+    }
+
+    .arabic-box {
+      font-family: 'Amiri', serif;
+      font-size: 1.45rem;
+      line-height: 2;
+      background-color: #ffffff;
+      border: 1px solid #d1e7dd;
+      color: var(--emerald-dark);
+    }
+
+    /* Tabs Materi */
+    .nav-pills .nav-link {
+      color: var(--emerald-main);
+      background-color: var(--emerald-light);
+      font-weight: 500;
+      border-radius: 10px;
+    }
+
+    .nav-pills .nav-link.active {
+      background-color: var(--emerald-main);
+      color: #ffffff;
+    }
+
+    /* Diagram Alur Timeline */
+    .timeline-steps {
+      border-left: 3px solid var(--emerald-main);
+      padding-left: 1.25rem;
+      margin-left: 0.5rem;
+    }
+
+    .step-item {
+      position: relative;
+      margin-bottom: 0.85rem;
+      padding: 0.65rem 0.9rem;
+      background-color: #f8fbf9;
+      border-radius: 10px;
+      border: 1px solid #e2efe8;
+    }
+
+    .step-item::before {
+      content: "";
+      position: absolute;
+      left: -1.65rem;
+      top: 0.9rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--gold-main);
+      border: 2px solid var(--emerald-main);
+    }
+
+    /* Drag and Drop Item */
+    .drag-item {
+      cursor: grab;
+      background-color: #f8faf9;
+      border: 1px solid #cfe3d8;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      transition: background-color 0.2s, transform 0.15s;
+      user-select: none;
+    }
+
+    .drag-item:active {
+      cursor: grabbing;
+    }
+
+    .drag-item.dragging {
+      opacity: 0.55;
+      background-color: var(--emerald-light);
+      border-style: dashed;
+    }
+
+    /* Opsi Kuis Ramah Layar Sentuh */
+    .quiz-option-btn {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 2px solid #dee2e6;
+      background-color: #ffffff;
+      font-weight: 500;
+      transition: all 0.15s ease;
+      width: 100%;
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      border-color: var(--emerald-main);
+      background-color: var(--emerald-light);
+    }
+
+    .quiz-option-btn.correct {
+      border-color: #198754 !important;
+      background-color: #d1e7dd !important;
+      color: #0f5132 !important;
+    }
+
+    .quiz-option-btn.wrong {
+      border-color: #dc3545 !important;
+      background-color: #f8d7da !important;
+      color: #842029 !important;
+    }
+
+    /* Trophy Hasil */
+    .result-trophy {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f7d560, #d4af37);
+      color: var(--emerald-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+
+    /* Navigasi Halaman & Animasi */
+    .app-page {
+      display: none;
+    }
+
+    .app-page.active {
+      display: block;
+    }
+
+    .fade-in {
+      animation: fadeInAnim 0.35s ease-in-out;
+    }
+
+    @keyframes fadeInAnim {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm islamic-navbar">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#" onclick="showPage('home')">
+        <i class="bi bi-moon-stars-fill text-gold"></i>
+        <span>FIQIH INTERAKTIF</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
+          <li class="nav-item"><a class="nav-link active" data-page="home" href="#" onclick="showPage('home')"><i class="bi bi-house-door"></i> Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" data-page="tujuan" href="#" onclick="showPage('tujuan')"><i class="bi bi-bullseye"></i> Tujuan</a></li>
+          <li class="nav-item"><a class="nav-link" data-page="materi" href="#" onclick="showPage('materi')"><i class="bi bi-book"></i> Materi</a></li>
+          <li class="nav-item"><a class="nav-link" data-page="simulasi" href="#" onclick="showPage('simulasi')"><i class="bi bi-controller"></i> Simulasi</a></li>
+          <li class="nav-item"><a class="nav-link" data-page="video" href="#" onclick="showPage('video')"><i class="bi bi-play-circle"></i> Video</a></li>
+          <li class="nav-item"><a class="nav-link" data-page="kuis" href="#" onclick="showPage('kuis')"><i class="bi bi-patch-question"></i> Kuis</a></li>
+          <li class="nav-item">
+            <button class="btn btn-sm btn-outline-gold ms-lg-2 mt-2 mt-lg-0" data-bs-toggle="modal" data-bs-target="#teacherConfigModal">
+              <i class="bi bi-gear-fill"></i> Pengaturan Guru
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- KONTEN UTAMA -->
+  <main class="container py-4">
+
+    <!-- ==================== 1. HALAMAN PEMBUKA ==================== -->
+    <section id="page-home" class="app-page active fade-in">
+      <div class="hero-card p-4 p-md-5 rounded-4 shadow-lg text-white position-relative overflow-hidden">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-gold-soft text-gold fw-semibold mb-3">
+              <i class="bi bi-mortarboard-fill"></i>
+              <span>Mata Pelajaran: Fiqih | Kelas VIII MTs / SMP</span>
+            </div>
+            <h1 class="display-5 fw-bold mb-3">FIQIH INTERAKTIF:<br><span class="text-gold">BELAJAR SHALAT JUM'AT</span></h1>
+            <p class="lead mb-4 text-light opacity-90">
+              Media pembelajaran digital interaktif untuk memahami pengertian, syarat, rukun khutbah, sunnah, hingga simulasi urutan tata cara pelaksanaan Shalat Jum'at secara benar dan menyenangkan.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <button class="btn btn-gold btn-lg px-4 py-3 fw-bold shadow" onclick="showPage('tujuan')">
+                <i class="bi bi-rocket-takeoff-fill me-2"></i> MULAI BELAJAR
+              </button>
+              <button class="btn btn-outline-light btn-lg px-4 py-3" onclick="showPage('simulasi')">
+                <i class="bi bi-play-fill me-1"></i> Langsung Simulasi
+              </button>
+            </div>
+          </div>
+          <div class="col-lg-5 text-center">
+            <!-- Ilustrasi SVG Masjid & Suasana Shalat Jum'at -->
+            <div class="mosque-illustration-box p-3 rounded-4 bg-white bg-opacity-10 border border-light border-opacity-25">
+              <svg viewBox="0 0 400 280" class="w-100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Masjid Shalat Jum'at">
+                <defs>
+                  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0b4f32"/>
+                    <stop offset="100%" stop-color="#198754"/>
+                  </linearGradient>
+                  <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f7d560"/>
+                    <stop offset="100%" stop-color="#d4af37"/>
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="280" rx="16" fill="url(#skyGrad)"/>
+                <!-- Awan & Cahaya Siang Hari -->
+                <circle cx="330" cy="52" r="24" fill="#ffe082" opacity="0.85"/>
+                <path d="M40 65 Q55 50 75 60 Q95 48 110 65 Z" fill="#ffffff" opacity="0.25"/>
+                <path d="M230 45 Q245 33 260 43 Q275 33 290 45 Z" fill="#ffffff" opacity="0.2"/>
+                <!-- Menara Kiri & Kanan -->
+                <rect x="55" y="95" width="24" height="145" fill="#f8f9fa"/>
+                <path d="M51 95 Q67 60 83 95 Z" fill="url(#goldGrad)"/>
+                <rect x="65" y="48" width="4" height="16" fill="url(#goldGrad)"/>
+                <rect x="321" y="95" width="24" height="145" fill="#f8f9fa"/>
+                <path d="M317 95 Q333 60 349 95 Z" fill="url(#goldGrad)"/>
+                <rect x="331" y="48" width="4" height="16" fill="url(#goldGrad)"/>
+                <!-- Kubah Utama -->
+                <path d="M125 135 Q200 45 275 135 Z" fill="url(#goldGrad)"/>
+                <rect x="198" y="32" width="4" height="18" fill="#ffe082"/>
+                <circle cx="200" cy="28" r="6" fill="none" stroke="#ffe082" stroke-width="2.5"/>
+                <!-- Badan Masjid -->
+                <rect x="95" y="135" width="210" height="105" rx="4" fill="#ffffff"/>
+                <!-- Pintu & Jendela Lengkungan Islami -->
+                <path d="M180 240 L180 185 Q200 160 220 185 L220 240 Z" fill="#0d5c3b"/>
+                <path d="M122 215 L122 180 Q135 165 148 180 L148 215 Z" fill="#198754"/>
+                <path d="M252 215 L252 180 Q265 165 278 180 L278 215 Z" fill="#198754"/>
+                <!-- Pelataran & Jamaah Menuju Masjid -->
+                <rect x="0" y="240" width="400" height="40" fill="#083b25"/>
+                <circle cx="155" cy="228" r="6" fill="#d4af37"/>
+                <rect x="149" y="235" width="12" height="16" rx="4" fill="#e9ecef"/>
+                <circle cx="245" cy="228" r="6" fill="#d4af37"/>
+                <rect x="239" y="235" width="12" height="16" rx="4" fill="#e9ecef"/>
+                <text x="200" y="266" text-anchor="middle" fill="#f7d560" font-size="13" font-weight="bold" font-family="Poppins, sans-serif">
+                  "Hai orang-orang beriman, apabila diseru untuk shalat Jum'at..."
+                </text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu Cepat 4 Pilar Belajar -->
+      <div class="row g-3 mt-4">
+        <div class="col-6 col-md-3">
+          <div class="card h-100 border-0 shadow-sm feature-card text-center p-3" onclick="showPage('materi')">
+            <div class="icon-circle mx-auto mb-2"><i class="bi bi-book-half"></i></div>
+            <h6 class="fw-bold mb-1">1. Materi Ringkas</h6>
+            <small class="text-muted">Konsep Fiqih &amp; rukun khutbah</small>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card h-100 border-0 shadow-sm feature-card text-center p-3" onclick="showPage('simulasi')">
+            <div class="icon-circle mx-auto mb-2"><i class="bi bi-diagram-3-fill"></i></div>
+            <h6 class="fw-bold mb-1">2. Simulasi &amp; Urutan</h6>
+            <small class="text-muted">Praktik bertahap &amp; drag-drop</small>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card h-100 border-0 shadow-sm feature-card text-center p-3" onclick="showPage('video')">
+            <div class="icon-circle mx-auto mb-2"><i class="bi bi-youtube"></i></div>
+            <h6 class="fw-bold mb-1">3. Video Panduan</h6>
+            <small class="text-muted">Visualisasi tata cara Jum'at</small>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card h-100 border-0 shadow-sm feature-card text-center p-3" onclick="showPage('kuis')">
+            <div class="icon-circle mx-auto mb-2"><i class="bi bi-trophy-fill"></i></div>
+            <h6 class="fw-bold mb-1">4. Kuis &amp; Nilai</h6>
+            <small class="text-muted">15 soal otomatis + Google Sheets</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. HALAMAN TUJUAN PEMBELAJARAN ==================== -->
+    <section id="page-tujuan" class="app-page fade-in">
+      <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
+        <div class="d-flex align-items-center gap-3 mb-4">
+          <div class="section-badge"><i class="bi bi-bullseye"></i></div>
+          <div>
+            <h2 class="fw-bold mb-0 text-emerald">Capaian &amp; Tujuan Pembelajaran</h2>
+            <p class="text-muted mb-0">Fiqih Kelas VIII MTs / SMP — Ibadah Shalat Jum'at</p>
+          </div>
+        </div>
+
+        <div class="alert alert-emerald border-start border-4 border-success rounded-3 mb-4">
+          <h6 class="fw-bold text-emerald mb-1"><i class="bi bi-award-fill me-2 text-gold"></i>Capaian Pembelajaran (CP)</h6>
+          <p class="mb-0 fs-6">"Peserta didik memahami tata cara pelaksanaan Shalat Jum'at."</p>
+        </div>
+
+        <h5 class="fw-bold mb-3 text-dark">Tujuan Pembelajaran:</h5>
+        <p class="text-muted">Setelah mengikuti kegiatan pembelajaran melalui media interaktif ini, peserta didik diharapkan mampu:</p>
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <div class="p-3 rounded-3 bg-light border-start border-4 border-warning h-100">
+              <span class="badge bg-emerald mb-2">Tujuan 1</span>
+              <p class="fw-semibold mb-0">Menjelaskan pengertian Shalat Jum'at dengan bahasa sendiri secara tepat.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 rounded-3 bg-light border-start border-4 border-warning h-100">
+              <span class="badge bg-emerald mb-2">Tujuan 2</span>
+              <p class="fw-semibold mb-0">Menjelaskan dasar hukum dan ketentuan hukum melaksanakan Shalat Jum'at.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 rounded-3 bg-light border-start border-4 border-warning h-100">
+              <span class="badge bg-emerald mb-2">Tujuan 3</span>
+              <p class="fw-semibold mb-0">Mengidentifikasi syarat wajib dan syarat sah Shalat Jum'at beserta contohnya.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 rounded-3 bg-light border-start border-4 border-warning h-100">
+              <span class="badge bg-emerald mb-2">Tujuan 4</span>
+              <p class="fw-semibold mb-0">Menjelaskan rukun khutbah Jum'at dan sunnah-sunnah sebelum Shalat Jum'at.</p>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="p-3 rounded-3 bg-light border-start border-4 border-success">
+              <span class="badge bg-emerald mb-2">Tujuan 5</span>
+              <p class="fw-semibold mb-0">Memahami dan menyusun urutan tata cara pelaksanaan Shalat Jum'at secara sistematis.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between pt-3 border-top">
+          <button class="btn btn-outline-secondary" onclick="showPage('home')"><i class="bi bi-arrow-left"></i> Kembali</button>
+          <button class="btn btn-emerald px-4" onclick="showPage('materi')">Lanjut ke Materi <i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. HALAMAN MATERI ==================== -->
+    <section id="page-materi" class="app-page fade-in">
+      <div class="card border-0 shadow-sm rounded-4 p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+          <div class="d-flex align-items-center gap-3">
+            <div class="section-badge"><i class="bi bi-book-half"></i></div>
+            <div>
+              <h2 class="fw-bold mb-0 text-emerald">Materi Pokok Shalat Jum'at</h2>
+              <small class="text-muted">Mengacu pada Fiqih Madrasah (Mazhab Syafi'i) &amp; wawasan perbandingan ulama</small>
+            </div>
+          </div>
+          <!-- Integrasi Google Docs -->
+          <button id="btnOpenDocs" class="btn btn-gold fw-bold shadow-sm" onclick="openGoogleDocs()">
+            <i class="bi bi-file-earmark-text-fill me-1"></i> BUKA MATERI LENGKAP (Google Docs)
+          </button>
+        </div>
+
+        <!-- Navigasi Sub-Materi (Pills) -->
+        <ul class="nav nav-pills mb-4 gap-2" id="materiTabs" role="tablist">
+          <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-pengertian">1. Pengertian &amp; Hukum</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-syarat">2. Syarat Wajib &amp; Sah</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-khutbah">3. Rukun Khutbah</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-sunnah">4. Sunnah Jum'at</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-tatacara">5. Tata Cara &amp; Adab</button></li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- TAB 1: Pengertian, Dasar Hukum, Hukum -->
+          <div class="tab-pane fade show active" id="tab-pengertian">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="p-4 rounded-4 bg-light h-100 border">
+                  <h5 class="fw-bold text-emerald"><i class="bi bi-info-circle-fill me-2 text-gold"></i>Pengertian Shalat Jum'at</h5>
+                  <p>
+                    <strong>Shalat Jum'at</strong> adalah ibadah shalat wajib dua rakaat yang dilaksanakan secara berjamaah pada waktu Dzuhur di hari Jum'at, yang didahului oleh <strong>dua khutbah</strong> sesuai dengan syarat dan rukun tertentu.
+                  </p>
+                  <div class="p-3 bg-white rounded-3 border-start border-4 border-success">
+                    <small class="text-muted d-block">Contoh Kehidupan Sehari-hari:</small>
+                    <span>Rafi siswa kelas VIII MTs. Saat hari Jum'at tiba, ia tidak melaksanakan shalat Dzuhur 4 rakaat, melainkan berangkat ke masjid untuk mendengarkan dua khutbah dan melaksanakan Shalat Jum'at 2 rakaat berjamaah.</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-4 rounded-4 bg-light h-100 border">
+                  <h5 class="fw-bold text-emerald"><i class="bi bi-journal-bookmark-fill me-2 text-gold"></i>Dasar Hukum &amp; Hukumnya</h5>
+                  <div class="arabic-box p-3 rounded-3 text-end mb-2">
+                    يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا نُودِيَ لِلصَّلَاةِ مِنْ يَوْمِ الْجُمُعَةِ فَاسْعَوْا إِلَىٰ ذِكْرِ اللَّهِ وَذَرُوا الْبَيْعَ
+                  </div>
+                  <p class="small fst-italic text-muted">
+                    "Wahai orang-orang yang beriman! Apabila telah diseru untuk melaksanakan shalat pada hari Jum'at, maka segeralah kamu mengingat Allah dan tinggalkanlah jual beli..." (QS. Al-Jumu'ah: 9)
+                  </p>
+                  <ul class="mb-0">
+                    <li><strong>Hukum:</strong> <strong>Fardhu 'Ain</strong> (wajib bagi setiap individu laki-laki muslim yang memenuhi syarat wajib).</li>
+                    <li><strong>Catatan Ulama:</strong> Meninggalkan Shalat Jum'at 3 kali berturut-turut tanpa uzur syar'i mendapat ancaman keras dari Rasulullah SAW.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: Syarat Wajib & Syarat Sah -->
+          <div class="tab-pane fade" id="tab-syarat">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="card h-100 border-success">
+                  <div class="card-header bg-emerald text-white fw-bold">
+                    <i class="bi bi-person-check-fill me-2"></i>Syarat Wajib Shalat Jum'at (7 Syarat)
+                  </div>
+                  <div class="card-body">
+                    <p class="small text-muted">Orang yang memenuhi seluruh syarat ini wajib melaksanakan Shalat Jum'at:</p>
+                    <ol class="mb-0">
+                      <li><strong>Islam</strong> (tidak wajib bagi non-muslim).</li>
+                      <li><strong>Baligh</strong> (sudah dewasa secara syariat; anak-anak belum wajib tetapi sah jika ikut).</li>
+                      <li><strong>Berakal sehat</strong> (tidak gila atau hilang akal).</li>
+                      <li><strong>Laki-laki</strong> (perempuan tidak wajib, cukup shalat Dzuhur di rumah; jika ikut Shalat Jum'at tetap sah).</li>
+                      <li><strong>Sehat</strong> (tidak sakit parah yang menyulitkan ke masjid).</li>
+                      <li><strong>Merdeka</strong> (bukan hamba sahaya).</li>
+                      <li><strong>Menetap (Bermukim)</strong> (bukan musafir dalam perjalanan jauh yang dibolehkan qashar).</li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card h-100 border-warning">
+                  <div class="card-header bg-gold text-dark fw-bold">
+                    <i class="bi bi-check2-circle me-2"></i>Syarat Sah Shalat Jum'at (Mazhab Syafi'i)
+                  </div>
+                  <div class="card-body">
+                    <ol>
+                      <li>Dilaksanakan di area pemukiman penduduk (kota/desa), bukan di hutan belantara tanpa penduduk.</li>
+                      <li>Dilaksanakan pada <strong>waktu Dzuhur</strong>.</li>
+                      <li>Dilaksanakan secara <strong>berjamaah</strong>.</li>
+                      <li>Jumlah jamaah minimal <strong>40 orang laki-laki</strong> yang memenuhi syarat wajib dan bermukim (penduduk tetap).</li>
+                      <li>Didahului oleh <strong>dua khutbah</strong> sebelum shalat.</li>
+                      <li>Tidak didahului atau berbarengan dengan Shalat Jum'at lain dalam satu wilayah desa/kampung (kecuali ada hajat/masjid tidak muat).</li>
+                    </ol>
+                    <div class="alert alert-warning small mb-0">
+                      <i class="bi bi-lightbulb-fill me-1"></i><strong>Perbedaan Pendapat Ulama:</strong><br>
+                      • <strong>Mazhab Syafi'i &amp; Hanbali:</strong> Minimal 40 orang penduduk tetap.<br>
+                      • <strong>Mazhab Hanafi:</strong> Minimal 4 orang (1 imam + 3 makmum).<br>
+                      • <strong>Mazhab Maliki:</strong> Minimal 12 orang penduduk tetap.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Rukun Khutbah Jum'at -->
+          <div class="tab-pane fade" id="tab-khutbah">
+            <div class="p-4 rounded-4 bg-light border">
+              <h5 class="fw-bold text-emerald mb-3"><i class="bi bi-mic-fill me-2 text-gold"></i>5 Rukun Khutbah Jum'at (Mazhab Syafi'i)</h5>
+              <p>Khutbah Jum'at terdiri atas dua khutbah yang dipisahkan dengan duduk sebentar di antara keduanya. Kelima rukun berikut wajib dipenuhi oleh khatib:</p>
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <div class="p-3 bg-white rounded-3 shadow-sm h-100 border-top border-4 border-success">
+                    <h6 class="fw-bold text-emerald">1. Membaca Hamdalah</h6>
+                    <p class="small mb-0">Memuji Allah SWT (misal: <em>Alhamdulillāh</em>) pada khutbah pertama dan khutbah kedua.</p>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="p-3 bg-white rounded-3 shadow-sm h-100 border-top border-4 border-success">
+                    <h6 class="fw-bold text-emerald">2. Membaca Shalawat Nabi</h6>
+                    <p class="small mb-0">Bershalawat kepada Nabi Muhammad SAW (misal: <em>Allāhumma shalli 'alā Muhammad</em>) pada kedua khutbah.</p>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="p-3 bg-white rounded-3 shadow-sm h-100 border-top border-4 border-success">
+                    <h6 class="fw-bold text-emerald">3. Berwasiat Taqwa</h6>
+                    <p class="small mb-0">Mengajak jamaah untuk bertakwa kepada Allah SWT pada khutbah pertama dan kedua.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="p-3 bg-white rounded-3 shadow-sm h-100 border-top border-4 border-warning">
+                    <h6 class="fw-bold text-emerald">4. Membaca Ayat Suci Al-Qur'an</h6>
+                    <p class="small mb-0">Membaca minimal satu ayat Al-Qur'an yang memiliki makna utuh pada salah satu dari dua khutbah (utamanya di khutbah pertama).</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="p-3 bg-white rounded-3 shadow-sm h-100 border-top border-4 border-warning">
+                    <h6 class="fw-bold text-emerald">5. Mendoakan Kaum Mukminin</h6>
+                    <p class="small mb-0">Membaca doa kebaikan dan ampunan untuk kaum mukminin dan mukminat pada <strong>khutbah kedua</strong>.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="alert alert-info mt-3 mb-0 small">
+                <i class="bi bi-info-circle me-1"></i><strong>Catatan Ulama:</strong> Dalam Mazhab Syafi'i, kelima rukun khutbah di atas wajib diucapkan dalam <strong>bahasa Arab</strong>, sedangkan isi nasihat/penjelasan khutbah boleh menggunakan bahasa setempat agar dipahami jamaah.
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: Sunnah-Sunnah Sebelum Shalat Jum'at -->
+          <div class="tab-pane fade" id="tab-sunnah">
+            <div class="row g-3">
+              <div class="col-md-6 col-lg-4">
+                <div class="p-3 rounded-3 bg-light border h-100">
+                  <h6 class="fw-bold text-emerald"><i class="bi bi-droplet-fill text-primary me-2"></i>1. Mandi Jum'at</h6>
+                  <p class="small mb-0">Mandi besar sebelum berangkat ke masjid untuk membersihkan badan dan menghilangkan bau tidak sedap.</p>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <div class="p-3 rounded-3 bg-light border h-100">
+                  <h6 class="fw-bold text-emerald"><i class="bi bi-scissors text-success me-2"></i>2. Memotong Kuku &amp; Merapikan Rambut</h6>
+                  <p class="small mb-0">Memotong kuku yang panjang, merapikan kumis, dan menyisir rambut agar tampak rapi.</p>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <div class="p-3 rounded-3 bg-light border h-100">
+                  <h6 class="fw-bold text-emerald"><i class="bi bi-stars text-warning me-2"></i>3. Pakaian Terbaik &amp; Wewangian</h6>
+                  <p class="small mb-0">Memakai pakaian terbaik (diutamakan warna putih) serta memakai parfum/minyak wangi secukupnya (bagi laki-laki).</p>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <div class="p-3 rounded-3 bg-light border h-100">
+                  <h6 class="fw-bold text-emerald"><i class="bi bi-clock-fill text-danger me-2"></i>4. Bersegera ke Masjid</h6>
+                  <p class="small mb-0">Datang lebih awal ke masjid dengan berjalan kaki secara tenang dan tidak tergesa-gesa.</p>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <div class="p-3 rounded-3 bg-light border h-100">
+                  <h6 class="fw-bold text-emerald"><i class="bi bi-book text-emerald me-2"></i>5. Membaca Surah Al-Kahfi &amp; Shalawat</h6>
+                  <p class="small mb-0">Memperbanyak membaca Surah Al-Kahfi, zikir, doa, serta memperbanyak shalawat kepada Nabi Muhammad SAW.</p>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <div class="p-3 rounded-3 bg-light border h-100">
+                  <h6 class="fw-bold text-emerald"><i class="bi bi-person-standing text-info me-2"></i>6. Shalat Tahiyatul Masjid</h6>
+                  <p class="small mb-0">Melaksanakan shalat sunnah 2 rakaat saat masuk masjid sebelum duduk (meskipun khatib sedang berkhutbah, dilakukan secara ringkas).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5: Tata Cara & Hal yang Perlu Diperhatikan -->
+          <div class="tab-pane fade" id="tab-tatacara">
+            <div class="row g-4">
+              <div class="col-lg-7">
+                <h5 class="fw-bold text-emerald mb-3"><i class="bi bi-list-ol me-2 text-gold"></i>Diagram Alur Pelaksanaan Shalat Jum'at</h5>
+                <div class="timeline-steps">
+                  <div class="step-item"><strong>1. Persiapan:</strong> Mandi sunnah, potong kuku, pakaian bersih/putih, wewangian.</div>
+                  <div class="step-item"><strong>2. Berangkat:</strong> Berjalan tenang ke masjid lebih awal sambil berzikir.</div>
+                  <div class="step-item"><strong>3. Masuk Masjid:</strong> Mendahulukan kaki kanan, shalat Tahiyatul Masjid 2 rakaat sebelum duduk.</div>
+                  <div class="step-item"><strong>4. Menunggu Khutbah:</strong> Mengisi shaf terdepan, membaca Al-Qur'an/shalawat, tidak melangkahi pundak jamaah.</div>
+                  <div class="step-item"><strong>5. Khutbah I &amp; II:</strong> Khatib naik mimbar, salam, adzan dikumandangkan, lalu menyimak 2 khutbah dengan tenang (diam).</div>
+                  <div class="step-item"><strong>6. Iqamah:</strong> Muadzin mengumandangkan iqamah, jamaah berdiri meluruskan &amp; merapatkan shaf.</div>
+                  <div class="step-item"><strong>7. Shalat Jum'at 2 Rakaat:</strong> Niat Shalat Jum'at, takbiratul ihram, mengikuti imam dengan bacaan jahr (nyaring).</div>
+                  <div class="step-item"><strong>8. Zikir &amp; Doa:</strong> Berzikir, berdoa setelah salam, lalu keluar masjid dengan kaki kiri.</div>
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <div class="p-4 rounded-4 bg-warning bg-opacity-10 border border-warning h-100">
+                  <h5 class="fw-bold text-dark mb-3"><i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>Hal yang Perlu Diperhatikan</h5>
+                  <ul class="mb-3">
+                    <li class="mb-2"><strong>Dilarang Berbicara Saat Khutbah:</strong> Mengobrol atau bermain HP saat khatib berkhutbah membuat pahala Jum'at sia-sia (<em>lagha</em>).</li>
+                    <li class="mb-2"><strong>Adab Duduk:</strong> Tidak memeluk lutut (<em>ihtiba'</em>) yang menyebabkan mudah mengantuk dan tertidur.</li>
+                    <li class="mb-2"><strong>Ketentuan Masbuq (Terlambat):</strong>
+                      <br><span class="small">• Jika mendapati <strong>minimal 1 rakaat penuh</strong> (rukuk bersama imam di rakaat kedua), maka ia terhitung mendapat Shalat Jum'at (tinggal menambah 1 rakaat setelah imam salam).</span>
+                      <br><span class="small">• Jika tertinggal rukuk rakaat kedua, maka ia <strong>tidak mendapat Shalat Jum'at</strong>, sehingga wajib menyempurnakannya menjadi <strong>Shalat Dzuhur 4 rakaat</strong>.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between pt-4 mt-4 border-top">
+          <button class="btn btn-outline-secondary" onclick="showPage('tujuan')"><i class="bi bi-arrow-left"></i> Tujuan</button>
+          <button class="btn btn-emerald px-4" onclick="showPage('simulasi')">Lanjut ke Simulasi Interaktif <i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. HALAMAN SIMULASI INTERAKTIF ==================== -->
+    <section id="page-simulasi" class="app-page fade-in">
+      <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="section-badge"><i class="bi bi-controller"></i></div>
+          <div>
+            <h2 class="fw-bold mb-0 text-emerald">Simulasi Tata Cara Shalat Jum'at</h2>
+            <p class="text-muted mb-0">Ikuti 8 tahapan pelaksanaan secara berurutan, lalu uji pemahaman dengan menyusun urutannya!</p>
+          </div>
+        </div>
+
+        <!-- Bagian A: Simulasi Bertahap (Step-by-Step) -->
+        <div class="sim-stage-box p-4 rounded-4 border bg-light mb-4">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="badge bg-emerald px-3 py-2" id="simStepBadge">Tahap 1 dari 8</span>
+            <span class="text-muted small fw-semibold" id="simProgressText">12.5% Selesai</span>
+          </div>
+          <div class="progress mb-4" style="height: 10px;">
+            <div id="simProgressBar" class="progress-bar bg-success" role="progressbar" style="width: 12.5%;"></div>
+          </div>
+
+          <div class="row align-items-center g-4">
+            <div class="col-md-4 text-center">
+              <div id="simIllustration" class="p-4 rounded-4 bg-white shadow-sm border border-success border-opacity-25">
+                <!-- Diisi dinamis oleh JS -->
+              </div>
+            </div>
+            <div class="col-md-8">
+              <h4 class="fw-bold text-emerald mb-2" id="simTitle">Judul Tahapan</h4>
+              <p class="fs-6 mb-3" id="simDesc">Penjelasan tahapan...</p>
+              <div class="p-3 rounded-3 bg-white border-start border-4 border-warning mb-3">
+                <small class="fw-bold text-dark d-block"><i class="bi bi-star-fill text-warning me-1"></i>Praktik / Bacaan Penting:</small>
+                <span id="simTip" class="small text-muted">Catatan praktik...</span>
+              </div>
+              <div class="d-flex gap-2">
+                <button id="btnSimPrev" class="btn btn-outline-secondary" onclick="prevSimStep()" disabled>
+                  <i class="bi bi-chevron-left"></i> Sebelumnya
+                </button>
+                <button id="btnSimNext" class="btn btn-emerald px-4 fw-bold" onclick="nextSimStep()">
+                  LANJUT <i class="bi bi-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bagian B: Aktivitas Drag and Drop Mengurutkan Tata Cara -->
+        <div class="p-4 rounded-4 border border-2 border-success bg-white">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <h5 class="fw-bold text-emerald mb-1"><i class="bi bi-arrows-move me-2 text-gold"></i>Tantangan Drag &amp; Drop: Susun Urutan Shalat Jum'at!</h5>
+              <p class="small text-muted mb-0">Seret kartu (atau gunakan tombol panah <i class="bi bi-arrow-up-down"></i> di HP) untuk mengurutkan tahapan dari awal (No. 1) hingga akhir (No. 8).</p>
+            </div>
+            <button class="btn btn-sm btn-outline-success" onclick="initDragDrop()"><i class="bi bi-shuffle"></i> Acak Ulang</button>
+          </div>
+
+          <ul id="sortableList" class="list-group gap-2 mb-3">
+            <!-- Item di-generate secara acak oleh JS -->
+          </ul>
+
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <button class="btn btn-gold fw-bold px-4" onclick="checkDragDropOrder()">
+              <i class="bi bi-check-circle-fill me-1"></i> PERIKSA URUTAN SAYA
+            </button>
+            <div id="dragDropFeedback" class="fw-semibold"></div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between pt-4 mt-4 border-top">
+          <button class="btn btn-outline-secondary" onclick="showPage('materi')"><i class="bi bi-arrow-left"></i> Materi</button>
+          <button class="btn btn-emerald px-4" onclick="showPage('video')">Lanjut ke Video Pembelajaran <i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. HALAMAN VIDEO PEMBELAJARAN ==================== -->
+    <section id="page-video" class="app-page fade-in">
+      <div class="card border-0 shadow-sm rounded-4 p-4">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="section-badge"><i class="bi bi-youtube"></i></div>
+          <div>
+            <h2 class="fw-bold mb-0 text-emerald">Video Tata Cara Shalat Jum'at</h2>
+            <p class="text-muted mb-0">Amati praktik pelaksanaan Shalat Jum'at melalui tayangan berikut</p>
+          </div>
+        </div>
+
+        <!-- Kolom Ganti Tautan Video oleh Guru -->
+        <div class="p-3 rounded-3 bg-light border mb-4">
+          <label for="youtubeUrlInput" class="form-label fw-bold small text-emerald mb-1">
+            <i class="bi bi-link-45deg"></i> Tautan Video YouTube (Dapat diganti oleh Guru):
+          </label>
+          <div class="input-group">
+            <input type="text" id="youtubeUrlInput" class="form-control" placeholder="Tempel link YouTube di sini (contoh: https://www.youtube.com/watch?v=...)" />
+            <button class="btn btn-emerald fw-semibold" onclick="updateYoutubeVideo()">
+              <i class="bi bi-arrow-repeat me-1"></i> Muat Video
+            </button>
+          </div>
+          <small class="text-muted">Mendukung format tautan youtube.com/watch?v=... maupun youtu.be/...</small>
+        </div>
+
+        <!-- Frame Video Responsif -->
+        <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow bg-dark mb-3">
+          <iframe id="youtubePlayer" src="https://www.youtube.com/embed/7_8yK6h0c5Q" title="Video Tata Cara Shalat Jum'at" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <div class="alert alert-light border small">
+          <i class="bi bi-info-circle-fill text-emerald me-1"></i>
+          <strong>Panduan Menyimak:</strong> Perhatikan bagaimana khatib menyampaikan dua khutbah, posisi duduk di antara dua khutbah, serta niat dan gerakan Shalat Jum'at dua rakaat berjamaah.
+        </div>
+
+        <div class="d-flex justify-content-between pt-3 border-top">
+          <button class="btn btn-outline-secondary" onclick="showPage('simulasi')"><i class="bi bi-arrow-left"></i> Simulasi</button>
+          <button class="btn btn-emerald px-4" onclick="showPage('kuis')">Mulai Kuis Evaluasi <i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. HALAMAN KUIS INTERAKTIF ==================== -->
+    <section id="page-kuis" class="app-page fade-in">
+      <div class="card border-0 shadow-sm rounded-4 p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+          <div class="d-flex align-items-center gap-3">
+            <div class="section-badge"><i class="bi bi-patch-question-fill"></i></div>
+            <div>
+              <h2 class="fw-bold mb-0 text-emerald">Kuis Interaktif Shalat Jum'at</h2>
+              <p class="text-muted mb-0">10 Soal Pilihan Ganda &amp; 5 Soal Benar-Salah (Skor Otomatis 0–100)</p>
+            </div>
+          </div>
+          <div class="bg-emerald text-white px-3 py-2 rounded-3 fw-bold">
+            Skor Sementara: <span id="liveScoreDisplay" class="text-gold">0</span> / 100
+          </div>
+        </div>
+
+        <!-- Form Identitas Peserta Didik Sebelum Kuis -->
+        <div id="quizIntroBox" class="p-4 rounded-4 bg-light border mb-4">
+          <h5 class="fw-bold text-emerald mb-3"><i class="bi bi-person-badge-fill me-2 text-gold"></i>Isi Identitas Peserta Didik</h5>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Nama Lengkap Peserta Didik <span class="text-danger">*</span></label>
+              <input type="text" id="studentName" class="form-control form-control-lg" placeholder="Contoh: Ahmad Fauzan" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Kelas <span class="text-danger">*</span></label>
+              <input type="text" id="studentClass" class="form-control form-control-lg" placeholder="Contoh: VIII-A" required />
+            </div>
+          </div>
+          <button class="btn btn-gold btn-lg fw-bold mt-3 px-4" onclick="startQuiz()">
+            <i class="bi bi-play-circle-fill me-1"></i> MULAI MENGERJAKAN KUIS
+          </button>
+        </div>
+
+        <!-- Kontainer Soal Kuis -->
+        <div id="quizContainer" class="d-none">
+          <div id="questionsWrapper" class="d-flex flex-column gap-4">
+            <!-- Soal di-render otomatis oleh JS -->
+          </div>
+
+          <div class="text-center mt-4 pt-3 border-top">
+            <button id="btnFinishQuiz" class="btn btn-emerald btn-lg px-5 fw-bold shadow" onclick="finishQuiz()">
+              <i class="bi bi-flag-fill me-2"></i> LIHAT HASIL EVALUASI
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. HALAMAN HASIL EVALUASI ==================== -->
+    <section id="page-hasil" class="app-page fade-in">
+      <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 text-center">
+        <div class="mx-auto mb-3 result-trophy">
+          <i class="bi bi-award-fill"></i>
+        </div>
+        <h2 class="fw-bold text-emerald mb-1">Hasil Evaluasi Pembelajaran</h2>
+        <p class="text-muted mb-4">Materi: Tata Cara Shalat Jum'at — Fiqih Kelas VIII</p>
+
+        <!-- Ringkasan Identitas & Nilai -->
+        <div class="row justify-content-center mb-4">
+          <div class="col-lg-8">
+            <div class="p-4 rounded-4 bg-light border">
+              <div class="row g-3 text-start mb-3 pb-3 border-bottom">
+                <div class="col-sm-6">
+                  <small class="text-muted d-block">Nama Peserta Didik:</small>
+                  <strong class="fs-5 text-dark" id="resName">-</strong>
+                </div>
+                <div class="col-sm-6">
+                  <small class="text-muted d-block">Kelas:</small>
+                  <strong class="fs-5 text-dark" id="resClass">-</strong>
+                </div>
+              </div>
+
+              <div class="row g-3 text-center">
+                <div class="col-4">
+                  <div class="p-3 rounded-3 bg-white border">
+                    <small class="text-muted d-block">Jawaban Benar</small>
+                    <span class="fs-3 fw-bold text-success" id="resCorrect">0</span>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="p-3 rounded-3 bg-white border">
+                    <small class="text-muted d-block">Jawaban Salah</small>
+                    <span class="fs-3 fw-bold text-danger" id="resWrong">0</span>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="p-3 rounded-3 bg-emerald text-white">
+                    <small class="d-block opacity-75">Nilai Akhir</small>
+                    <span class="fs-3 fw-bold text-gold" id="resScore">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-3 pt-3 border-top">
+                <span class="small text-muted me-2">Status Ketuntasan (KKTP: <span id="resKktpValue">75</span>):</span>
+                <span id="resStatusBadge" class="badge fs-6 px-3 py-2">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pesan Motivasi -->
+        <div id="resMotivationBox" class="alert alert-success col-lg-8 mx-auto mb-4 fw-medium">
+          Pesan motivasi...
+        </div>
+
+        <!-- Status Pengiriman Google Sheets -->
+        <div id="sheetsSendAlert" class="col-lg-8 mx-auto mb-3 d-none"></div>
+
+        <!-- Tombol Aksi -->
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <button class="btn btn-outline-emerald btn-lg px-4 fw-bold" onclick="resetQuiz()">
+            <i class="bi bi-arrow-clockwise me-1"></i> ULANGI KUIS
+          </button>
+          <button id="btnSaveSheets" class="btn btn-gold btn-lg px-4 fw-bold shadow" onclick="saveResultToSheets()">
+            <i class="bi bi-cloud-upload-fill me-1"></i> SIMPAN HASIL KE GOOGLE SHEETS
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL PENGATURAN GURU (GOOGLE WORKSPACE & KKTP) ==================== -->
+  <div class="modal fade" id="teacherConfigModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header bg-emerald text-white">
+          <h5 class="modal-title fw-bold"><i class="bi bi-gear-fill me-2 text-gold"></i>Konfigurasi Guru &amp; Integrasi Google Workspace</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="mb-3">
+            <label class="form-label fw-bold">1. Kriteria Ketercapaian Tujuan Pembelajaran (KKTP)</label>
+            <input type="number" id="cfgKktp" class="form-control" min="0" max="100" value="75" />
+            <small class="text-muted">Rentang 0–100 (Default: 75).</small>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold">2. Tautan Materi Lengkap (Google Docs URL)</label>
+            <input type="url" id="cfgDocsUrl" class="form-control" placeholder="https://docs.google.com/document/d/..." />
+            <small class="text-muted">Tautan ini akan dibuka saat peserta didik menekan tombol <strong>BUKA MATERI LENGKAP</strong>.</small>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold">3. URL Web App Google Apps Script (Google Sheets)</label>
+            <input type="url" id="cfgSheetsWebhook" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" />
+            <small class="text-muted">Tempel URL hasil deploy Google Apps Script untuk menyimpan nilai siswa otomatis ke Google Sheets.</small>
+          </div>
+          <div class="mb-0">
+            <label class="form-label fw-bold">4. Tautan Default Video YouTube</label>
+            <input type="url" id="cfgYoutubeUrl" class="form-control" placeholder="https://www.youtube.com/watch?v=..." />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+          <button type="button" class="btn btn-emerald fw-bold" onclick="saveTeacherConfig()">
+            <i class="bi bi-check2-circle me-1"></i> Simpan Konfigurasi
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="text-center py-4 mt-5 border-top bg-white">
+    <div class="container">
+      <small class="text-muted">Media Pembelajaran Interaktif Fiqih Kelas VIII — Materi Shalat Jum'at &bull; Terintegrasi Google Docs &amp; Google Sheets</small>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI DEFAULT APLIKASI (DAPAT DIUBAH GURU MELALUI MENU PENGATURAN)
+    // =========================================================================
+    const DEFAULT_CONFIG = {
+      kktp: 75,
+      // Ganti URL di bawah ini dengan link Google Docs materi lengkap milik Guru
+      googleDocsUrl: "https://docs.google.com/document/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit",
+      // Ganti URL di bawah ini dengan Web App URL dari Google Apps Script (Code.gs)
+      googleSheetsWebhookUrl: "",
+      youtubeDefaultUrl: "https://www.youtube.com/watch?v=7_8yK6h0c5Q"
+    };
+
+    let appConfig = loadConfig();
+
+    function loadConfig() {
+      const saved = localStorage.getItem("fiqih_jumat_config_v1");
+      return saved ? { ...DEFAULT_CONFIG, ...JSON.parse(saved) } : { ...DEFAULT_CONFIG };
+    }
+
+    function saveTeacherConfig() {
+      const kktpVal = parseInt(document.getElementById("cfgKktp").value, 10);
+      appConfig.kktp = isNaN(kktpVal) ? 75 : Math.min(100, Math.max(0, kktpVal));
+      appConfig.googleDocsUrl = document.getElementById("cfgDocsUrl").value.trim() || DEFAULT_CONFIG.googleDocsUrl;
+      appConfig.googleSheetsWebhookUrl = document.getElementById("cfgSheetsWebhook").value.trim();
+      appConfig.youtubeDefaultUrl = document.getElementById("cfgYoutubeUrl").value.trim() || DEFAULT_CONFIG.youtubeDefaultUrl;
+
+      localStorage.setItem("fiqih_jumat_config_v1", JSON.stringify(appConfig));
+      document.getElementById("youtubeUrlInput").value = appConfig.youtubeDefaultUrl;
+      updateYoutubeVideo();
+
+      const modalEl = document.getElementById("teacherConfigModal");
+      const modalInstance = bootstrap.Modal.getInstance(modalEl);
+      if (modalInstance) modalInstance.hide();
+
+      alert("Pengaturan guru berhasil disimpan!");
+    }
+
+    // =========================================================================
+    // NAVIGASI HALAMAN (SPA)
+    // =========================================================================
+    function showPage(pageId) {
+      document.querySelectorAll(".app-page").forEach(sec => sec.classList.remove("active"));
+      const target = document.getElementById("page-" + pageId);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".navbar-nav .nav-link").forEach(link => {
+        link.classList.toggle("active", link.dataset.page === pageId);
+      });
+
+      // Tutup navbar collapse pada layar HP setelah diklik
+      const navCollapse = document.getElementById("mainNav");
+      if (navCollapse.classList.contains("show")) {
+        new bootstrap.Collapse(navCollapse).hide();
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // INTEGRASI GOOGLE DOCS
+    // =========================================================================
+    function openGoogleDocs() {
+      if (!appConfig.googleDocsUrl) {
+        alert("Tautan Google Docs belum diatur oleh guru. Silakan atur di menu Pengaturan Guru.");
+        return;
+      }
+      window.open(appConfig.googleDocsUrl, "_blank", "noopener,noreferrer");
+    }
+
+    // =========================================================================
+    // DATA & LOGIKA SIMULASI INTERAKTIF (8 TAHAP)
+    // =========================================================================
+    const SIMULATION_STEPS = [
+      {
+        id: 1,
+        title: "1. Persiapan Sebelum Berangkat ke Masjid",
+        desc: "Membersihkan diri dengan mandi sunnah Jum'at, memotong kuku, merapikan rambut/kumis, memakai pakaian terbaik (diutamakan putih), serta memakai wewangian bagi laki-laki.",
+        tip: "Niat mandi sunnah Jum'at: Nawaitul ghusla lihudhuuril jum'ati sunnatan lillaahi ta'aalaa.",
+        icon: "bi-droplet-fill",
+        color: "#0d6efd"
+      },
+      {
+        id: 2,
+        title: "2. Berangkat Menuju Masjid",
+        desc: "Berangkat lebih awal ke masjid dengan berjalan kaki secara tenang, sopan, dan tidak tergesa-gesa sambil memperbanyak zikir atau shalawat.",
+        tip: "Setiap langkah kaki menuju Shalat Jum'at dicatat sebagai pahala amal kebaikan.",
+        icon: "bi-signpost-split-fill",
+        color: "#198754"
+      },
+      {
+        id: 3,
+        title: "3. Memasuki Masjid & Shalat Tahiyatul Masjid",
+        desc: "Masuk masjid mendahulukan kaki kanan sambil berdoa, lalu melaksanakan shalat sunnah Tahiyatul Masjid 2 rakaat sebelum duduk.",
+        tip: "Jika khatib sudah mulai berkhutbah, shalat Tahiyatul Masjid tetap dikerjakan 2 rakaat secara ringkas (hanya membaca rukun-rukunnya) lalu segera duduk.",
+        icon: "bi-door-open-fill",
+        color: "#d4af37"
+      },
+      {
+        id: 4,
+        title: "4. Menunggu Pelaksanaan Khutbah",
+        desc: "Mengisi shaf (barisan) terdepan yang masih kosong tanpa melangkahi pundak jamaah lain, lalu membaca Surah Al-Kahfi, berzikir, atau bershalawat.",
+        tip: "Jaga ketenangan dan kekhusyukan suasana masjid sebelum waktu Dzuhur masuk.",
+        icon: "bi-book-half",
+        color: "#0f6842"
+      },
+      {
+        id: 5,
+        title: "5. Mendengarkan Khutbah Pertama dan Kedua",
+        desc: "Saat waktu Dzuhur masuk, khatib naik mimbar mengucapkan salam, muadzin mengumandangkan adzan, lalu khatib menyampaikan khutbah pertama, duduk sebentar, dan khutbah kedua.",
+        tip: "Jamaah wajib diam dan menyimak khutbah dengan khusyuk. Berbicara saat khutbah membuat pahala Jum'at sia-sia.",
+        icon: "bi-mic-fill",
+        color: "#dc3545"
+      },
+      {
+        id: 6,
+        title: "6. Iqamah",
+        desc: "Setelah khutbah kedua selesai, muadzin mengumandangkan iqamah. Seluruh jamaah segera berdiri, meluruskan, dan merapatkan shaf di belakang imam.",
+        tip: "Pastikan tumit dan bahu lurus dengan jamaah di samping kanan dan kiri agar shaf rapi.",
+        icon: "bi-people-fill",
+        color: "#6f42c1"
+      },
+      {
+        id: 7,
+        title: "7. Melaksanakan Shalat Jum'at 2 Rakaat Berjamaah",
+        desc: "Imam memimpin Shalat Jum'at sebanyak 2 rakaat dengan bacaan Al-Fatihah dan surah secara jahr (suara nyaring). Makmum mengikuti gerakan imam dengan tertib.",
+        tip: "Lafal niat makmum: Ushalli fardhal jum'ati rak'ataini mustaqbilal qiblati adaa'an ma'muuman lillaahi ta'aalaa.",
+        icon: "bi-moon-stars-fill",
+        color: "#09422a"
+      },
+      {
+        id: 8,
+        title: "8. Membaca Doa dan Zikir Setelah Shalat",
+        desc: "Setelah salam, jamaah berzikir (istighfar, tasbih, tahmid, takbir) dan berdoa memohon keberkahan kepada Allah SWT, lalu keluar masjid mendahulukan kaki kiri.",
+        tip: "Dianjurkan pula melaksanakan shalat sunnah Ba'diyah Jum'at 2 atau 4 rakaat.",
+        icon: "bi-hearts",
+        color: "#d4af37"
+      }
+    ];
+
+    let currentSimIndex = 0;
+
+    function renderSimStep() {
+      const step = SIMULATION_STEPS[currentSimIndex];
+      const percent = ((currentSimIndex + 1) / SIMULATION_STEPS.length) * 100;
+
+      document.getElementById("simStepBadge").textContent = `Tahap ${step.id} dari ${SIMULATION_STEPS.length}`;
+      document.getElementById("simProgressText").textContent = `${percent}% Selesai`;
+      document.getElementById("simProgressBar").style.width = `${percent}%`;
+
+      document.getElementById("simIllustration").innerHTML = `
+        <i class="bi ${step.icon}" style="font-size: 4.5rem; color: ${step.color};"></i>
+        <div class="mt-2 fw-bold text-emerald small">Langkah #${step.id}</div>
+      `;
+      document.getElementById("simTitle").textContent = step.title;
+      document.getElementById("simDesc").textContent = step.desc;
+      document.getElementById("simTip").textContent = step.tip;
+
+      document.getElementById("btnSimPrev").disabled = currentSimIndex === 0;
+      const nextBtn = document.getElementById("btnSimNext");
+      if (currentSimIndex === SIMULATION_STEPS.length - 1) {
+        nextBtn.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i> SELESAI SIMULASI`;
+      } else {
+        nextBtn.innerHTML = `LANJUT <i class="bi bi-chevron-right"></i>`;
+      }
+    }
+
+    function nextSimStep() {
+      if (currentSimIndex < SIMULATION_STEPS.length - 1) {
+        currentSimIndex++;
+        renderSimStep();
+      } else {
+        document.getElementById("sortableList").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function prevSimStep() {
+      if (currentSimIndex > 0) {
+        currentSimIndex--;
+        renderSimStep();
+      }
+    }
+
+    // =========================================================================
+    // DRAG AND DROP MENGURUTKAN TATA CARA SHALAT JUM'AT
+    // =========================================================================
+    const DRAG_ITEMS_MASTER = [
+      { order: 1, text: "Persiapan sebelum berangkat ke masjid (mandi sunnah, pakaian bersih, wewangian)" },
+      { order: 2, text: "Berangkat menuju masjid dengan berjalan kaki secara tenang" },
+      { order: 3, text: "Memasuki masjid dan melaksanakan shalat sunnah Tahiyatul Masjid" },
+      { order: 4, text: "Menunggu pelaksanaan khutbah sambil berzikir / membaca Al-Qur'an" },
+      { order: 5, text: "Mendengarkan khutbah pertama dan khutbah kedua dengan khusyuk" },
+      { order: 6, text: "Iqamah dikumandangkan dan jamaah meluruskan shaf" },
+      { order: 7, text: "Melaksanakan Shalat Jum'at dua rakaat secara berjamaah" },
+      { order: 8, text: "Membaca doa dan zikir setelah shalat" }
+    ];
+
+    let dragSrcEl = null;
+
+    function initDragDrop() {
+      const listEl = document.getElementById("sortableList");
+      document.getElementById("dragDropFeedback").innerHTML = "";
+      listEl.innerHTML = "";
+
+      // Acak urutan item
+      const shuffled = [...DRAG_ITEMS_MASTER].sort(() => Math.random() - 0.5);
+
+      shuffled.forEach((item, idx) => {
+        const li = document.createElement("li");
+        li.className = "list-group-item drag-item d-flex align-items-center justify-content-between gap-2";
+        li.draggable = true;
+        li.dataset.correctOrder = item.order;
+        li.innerHTML = `
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-emerald rounded-pill row-num">${idx + 1}</span>
+            <i class="bi bi-grip-vertical text-muted fs-5"></i>
+            <span>${item.text}</span>
+          </div>
+          <div class="btn-group btn-group-sm" role="group" aria-label="Pindah urutan">
+            <button type="button" class="btn btn-outline-secondary" onclick="moveItem(this, -1)" title="Geser ke atas"><i class="bi bi-arrow-up"></i></button>
+            <button type="button" class="btn btn-outline-secondary" onclick="moveItem(this, 1)" title="Geser ke bawah"><i class="bi bi-arrow-down"></i></button>
+          </div>
+        `;
+
+        li.addEventListener("dragstart", handleDragStart);
+        li.addEventListener("dragover", handleDragOver);
+        li.addEventListener("drop", handleDrop);
+        li.addEventListener("dragend", handleDragEnd);
+
+        listEl.appendChild(li);
+      });
+    }
+
+    function handleDragStart(e) {
+      dragSrcEl = this;
+      this.classList.add("dragging");
+      e.dataTransfer.effectAllowed = "move";
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "move";
+    }
+
+    function handleDrop(e) {
+      e.stopPropagation();
+      if (dragSrcEl !== this) {
+        const listEl = document.getElementById("sortableList");
+        const items = Array.from(listEl.children);
+        const srcIdx = items.indexOf(dragSrcEl);
+        const targetIdx = items.indexOf(this);
+
+        if (srcIdx < targetIdx) {
+          listEl.insertBefore(dragSrcEl, this.nextSibling);
+        } else {
+          listEl.insertBefore(dragSrcEl, this);
+        }
+        refreshRowNumbers();
+      }
+    }
+
+    function handleDragEnd() {
+      this.classList.remove("dragging");
+    }
+
+    // Tombol bantu naik/turun agar ramah layar sentuh HP/Tablet
+    function moveItem(btn, direction) {
+      const li = btn.closest("li");
+      const listEl = document.getElementById("sortableList");
+      if (direction === -1 && li.previousElementSibling) {
+        listEl.insertBefore(li, li.previousElementSibling);
+      } else if (direction === 1 && li.nextElementSibling) {
+        listEl.insertBefore(li.nextElementSibling, li);
+      }
+      refreshRowNumbers();
+    }
+
+    function refreshRowNumbers() {
+      document.querySelectorAll("#sortableList .drag-item").forEach((li, index) => {
+        li.querySelector(".row-num").textContent = index + 1;
+        li.classList.remove("border-success", "border-danger", "bg-success", "bg-danger", "bg-opacity-10");
+      });
+    }
+
+    function checkDragDropOrder() {
+      const items = document.querySelectorAll("#sortableList .drag-item");
+      let correctCount = 0;
+
+      items.forEach((li, idx) => {
+        const expected = idx + 1;
+        const actual = parseInt(li.dataset.correctOrder, 10);
+        li.classList.remove("border-success", "border-danger", "bg-success", "bg-danger", "bg-opacity-10");
+        if (actual === expected) {
+          correctCount++;
+          li.classList.add("border-success", "bg-success", "bg-opacity-10");
+        } else {
+          li.classList.add("border-danger", "bg-danger", "bg-opacity-10");
+        }
+      });
+
+      const feedbackEl = document.getElementById("dragDropFeedback");
+      if (correctCount === items.length) {
+        feedbackEl.innerHTML = `<span class="text-success"><i class="bi bi-stars"></i> MasyaAllah! Semua 8 urutan sudah benar sempurna!</span>`;
+      } else {
+        feedbackEl.innerHTML = `<span class="text-danger"><i class="bi bi-exclamation-circle"></i> ${correctCount} dari 8 urutan sudah tepat. Perbaiki baris yang berwarna merah!</span>`;
+      }
+    }
+
+    // =========================================================================
+    // HALAMAN VIDEO YOUTUBE
+    // =========================================================================
+    function extractYoutubeId(url) {
+      const regExp = /^.*(youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+      const match = url.match(regExp);
+      return (match && match[2].length === 11) ? match[2] : null;
+    }
+
+    function updateYoutubeVideo() {
+      const inputUrl = document.getElementById("youtubeUrlInput").value.trim();
+      const videoId = extractYoutubeId(inputUrl);
+      if (videoId) {
+        document.getElementById("youtubePlayer").src = `https://www.youtube.com/embed/${videoId}`;
+      } else {
+        alert("Tautan YouTube tidak valid. Pastikan menyalin link video YouTube yang benar.");
+      }
+    }
+
+    // =========================================================================
+    // KUIS INTERAKTIF (10 PILIHAN GANDA + 5 BENAR-SALAH)
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      // 10 Soal Pilihan Ganda
+      {
+        type: "PG",
+        question: "Shalat Jum'at adalah shalat wajib dua rakaat yang dilaksanakan pada waktu Dzuhur di hari Jum'at dengan didahului oleh...",
+        options: ["Adzan dua kali saja", "Dua khutbah", "Shalat sunnah rawatib", "Dzikir berjamaah"],
+        answerIndex: 1,
+        explanation: "Salah satu syarat sah Shalat Jum'at adalah didahului oleh dua khutbah sebelum shalat dua rakaat dilaksanakan."
+      },
+      {
+        type: "PG",
+        question: "Dalil Al-Qur'an yang memerintahkan kaum mukminin untuk bersegera mengingat Allah dan meninggalkan jual beli saat diseru Shalat Jum'at adalah...",
+        options: ["QS. Al-Baqarah: 183", "QS. Al-Ma'un: 1–3", "QS. Al-Jumu'ah: 9", "QS. Al-Kautsar: 1–3"],
+        answerIndex: 2,
+        explanation: "QS. Al-Jumu'ah ayat 9 secara tegas memerintahkan orang beriman meninggalkan jual beli dan bersegera melaksanakan Shalat Jum'at."
+      },
+      {
+        type: "PG",
+        question: "Hukum melaksanakan Shalat Jum'at bagi seorang laki-laki muslim yang baligh, berakal, sehat, dan bermukim adalah...",
+        options: ["Sunnah Muakkad", "Fardhu Kifayah", "Fardhu 'Ain", "Mubah"],
+        answerIndex: 2,
+        explanation: "Shalat Jum'at hukumnya Fardhu 'Ain (wajib atas setiap individu laki-laki muslim yang memenuhi syarat wajib)."
+      },
+      {
+        type: "PG",
+        question: "Berikut ini yang BUKAN termasuk syarat wajib Shalat Jum'at adalah...",
+        options: ["Laki-laki", "Bermukim (menetap)", "Berakal sehat", "Musafir dalam perjalanan jauh"],
+        answerIndex: 3,
+        explanation: "Musafir (orang yang sedang dalam perjalanan jauh yang dibolehkan qashar) tidak wajib melaksanakan Shalat Jum'at."
+      },
+      {
+        type: "PG",
+        question: "Menurut ketentuan Mazhab Syafi'i, jumlah minimal jamaah penduduk tetap yang memenuhi syarat wajib agar Shalat Jum'at sah adalah...",
+        options: ["12 orang", "20 orang", "40 orang", "100 orang"],
+        answerIndex: 2,
+        explanation: "Dalam Mazhab Syafi'i, syarat sah Shalat Jum'at minimal dihadiri oleh 40 orang laki-laki penduduk tetap (mustauthin) yang memenuhi syarat wajib."
+      },
+      {
+        type: "PG",
+        question: "Manakah di bawah ini yang termasuk rukun khutbah yang HANYA wajib dibaca pada khutbah kedua?",
+        options: ["Membaca hamdalah", "Membaca shalawat Nabi", "Berwasiat taqwa", "Mendoakan kaum mukminin dan mukminat"],
+        answerIndex: 3,
+        explanation: "Mendoakan kaum mukminin dan mukminat merupakan rukun khutbah yang dikhususkan pada khutbah kedua."
+      },
+      {
+        type: "PG",
+        question: "Ketika memasuki masjid pada hari Jum'at sebelum duduk, kita disunnahkan melaksanakan shalat...",
+        options: ["Tahiyatul Masjid", "Dhuha", "Istikharah", "Hajat"],
+        answerIndex: 0,
+        explanation: "Shalat Tahiyatul Masjid 2 rakaat disunnahkan sebagai penghormatan terhadap masjid sebelum seseorang duduk."
+      },
+      {
+        type: "PG",
+        question: "Apabila seseorang makmum masbuq (terlambat) mendapati imam sedang rukuk pada rakaat kedua Shalat Jum'at, maka yang harus ia lakukan adalah...",
+        options: [
+          "Langsung salam bersama imam",
+          "Menambah 1 rakaat setelah imam salam karena ia mendapat Shalat Jum'at",
+          "Menambah 4 rakaat karena tertinggal khutbah",
+          "Mengulang shalat dari awal sendirian"
+        ],
+        answerIndex: 1,
+        explanation: "Karena masih mendapati rukuk rakaat kedua, ia terhitung mendapatkan 1 rakaat Shalat Jum'at sehingga cukup menambah 1 rakaat lagi setelah imam salam."
+      },
+      {
+        type: "PG",
+        question: "Di antara sunnah-sunnah sebelum berangkat Shalat Jum'at adalah sebagai berikut, KECUALI...",
+        options: [
+          "Mandi sunnah Jum'at",
+          "Memotong kuku dan merapikan kumis",
+          "Memakai pakaian terbaik dan wewangian",
+          "Berlari tergesa-gesa menuju masjid"
+        ],
+        answerIndex: 3,
+        explanation: "Menuju masjid disunnahkan berjalan kaki dengan tenang dan berwibawa, bukan berlari tergesa-gesa."
+      },
+      {
+        type: "PG",
+        question: "Jika makmum baru bergabung setelah imam bangkit dari rukuk rakaat kedua (iktidal rakaat kedua), maka ia wajib menyempurnakan shalatnya menjadi...",
+        options: ["Shalat Jum'at 2 rakaat", "Shalat Dzuhur 4 rakaat", "Shalat Qashar 2 rakaat", "Shalat Sunnah Mutlak"],
+        answerIndex: 1,
+        explanation: "Jika tidak mendapati minimal satu rakaat penuh bersama imam, maka ia tidak terhitung mendapat Shalat Jum'at dan wajib menyempurnakannya menjadi Shalat Dzuhur 4 rakaat."
+      },
+
+      // 5 Soal Benar-Salah
+      {
+        type: "BS",
+        question: "BENAR atau SALAH: Perempuan tidak diwajibkan melaksanakan Shalat Jum'at, namun jika ia ikut melaksanakan Shalat Jum'at di masjid maka shalatnya tetap sah.",
+        options: ["Benar", "Salah"],
+        answerIndex: 0,
+        explanation: "BENAR. Perempuan tidak terkena kewajiban Shalat Jum'at, tetapi bila hadir dan shalat berjamaah di masjid, shalatnya sah dan gugur kewajiban Dzuhurnya."
+      },
+      {
+        type: "BS",
+        question: "BENAR atau SALAH: Mengobrol dengan teman di samping saat khatib sedang berkhutbah diperbolehkan asalkan suaranya pelan.",
+        options: ["Benar", "Salah"],
+        answerIndex: 1,
+        explanation: "SALAH. Jamaah wajib diam dan mendengarkan khutbah. Berbicara saat khutbah berlangsung membuat pahala Jum'at menjadi sia-sia (lagha)."
+      },
+      {
+        type: "BS",
+        question: "BENAR atau SALAH: Membaca minimal satu ayat Al-Qur'an yang memiliki makna utuh termasuk salah satu dari lima rukun khutbah Jum'at.",
+        options: ["Benar", "Salah"],
+        answerIndex: 0,
+        explanation: "BENAR. Membaca ayat Al-Qur'an pada salah satu dari dua khutbah adalah rukun keempat khutbah Jum'at."
+      },
+      {
+        type: "BS",
+        question: "BENAR atau SALAH: Shalat Jum'at boleh dilaksanakan setelah khutbah maupun sebelum khutbah sesuai kesepakatan pengurus masjid.",
+        options: ["Benar", "Salah"],
+        answerIndex: 1,
+        explanation: "SALAH. Berbeda dengan Shalat Idul Fitri/Idul Adha, dua khutbah pada Shalat Jum'at wajib dilaksanakan SEBELUM shalat dua rakaat."
+      },
+      {
+        type: "BS",
+        question: "BENAR atau SALAH: Pada hari Jum'at, umat Islam disunnahkan memperbanyak membaca Surah Al-Kahfi dan bershalawat kepada Nabi Muhammad SAW.",
+        options: ["Benar", "Salah"],
+        answerIndex: 0,
+        explanation: "BENAR. Membaca Surah Al-Kahfi dan memperbanyak shalawat merupakan amalan sunnah utama di hari Jum'at."
+      }
+    ];
+
+    let userQuizState = {
+      name: "",
+      studentClass: "",
+      answered: {}, // indexSoal -> { selected, isCorrect }
+      correctCount: 0,
+      wrongCount: 0,
+      finalScore: 0
+    };
+
+    function startQuiz() {
+      const nameVal = document.getElementById("studentName").value.trim();
+      const classVal = document.getElementById("studentClass").value.trim();
+
+      if (!nameVal || !classVal) {
+        alert("Harap isi Nama Lengkap dan Kelas terlebih dahulu sebelum memulai kuis!");
+        return;
+      }
+
+      userQuizState = {
+        name: nameVal,
+        studentClass: classVal,
+        answered: {},
+        correctCount: 0,
+        wrongCount: 0,
+        finalScore: 0
+      };
+
+      document.getElementById("liveScoreDisplay").textContent = "0";
+      document.getElementById("quizIntroBox").classList.add("d-none");
+      document.getElementById("quizContainer").classList.remove("d-none");
+
+      renderQuizQuestions();
+    }
+
+    function renderQuizQuestions() {
+      const wrapper = document.getElementById("questionsWrapper");
+      wrapper.innerHTML = "";
+
+      QUIZ_QUESTIONS.forEach((q, qIdx) => {
+        const badgeType = q.type === "PG"
+          ? `<span class="badge bg-emerald">Pilihan Ganda #${qIdx + 1}</span>`
+          : `<span class="badge bg-gold text-dark">Benar / Salah #${qIdx + 1}</span>`;
+
+        const optionsHtml = q.options.map((opt, optIdx) => {
+          const prefix = q.type === "PG" ? String.fromCharCode(65 + optIdx) + ". " : "";
+          return `
+            <button type="button" class="quiz-option-btn" id="opt-${qIdx}-${optIdx}" onclick="selectAnswer(${qIdx}, ${optIdx})">
+              ${prefix}${opt}
+            </button>
+          `;
+        }).join("");
+
+        const cardHtml = `
+          <div class="p-4 rounded-4 border bg-light" id="qcard-${qIdx}">
+            <div class="mb-2">${badgeType}</div>
+            <h6 class="fw-bold mb-3">${qIdx + 1}. ${q.question}</h6>
+            <div class="d-flex flex-column gap-2">
+              ${optionsHtml}
+            </div>
+            <div id="feedback-${qIdx}" class="mt-3 d-none"></div>
+          </div>
+        `;
+        wrapper.insertAdjacentHTML("beforeend", cardHtml);
+      });
+    }
+
+    function selectAnswer(qIdx, optIdx) {
+      // Cegah menjawab ulang soal yang sudah dijawab
+      if (userQuizState.answered[qIdx] !== undefined) return;
+
+      const q = QUIZ_QUESTIONS[qIdx];
+      const isCorrect = optIdx === q.answerIndex;
+
+      userQuizState.answered[qIdx] = { selected: optIdx, isCorrect };
+
+      // Nonaktifkan semua tombol opsi pada soal ini
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-${qIdx}-${idx}`);
+        btn.disabled = true;
+        if (idx === q.answerIndex) {
+          btn.classList.add("correct");
+        } else if (idx === optIdx && !isCorrect) {
+          btn.classList.add("wrong");
+        }
+      });
+
+      // Tampilkan umpan balik & pembahasan singkat
+      const fbEl = document.getElementById(`feedback-${qIdx}`);
+      fbEl.classList.remove("d-none");
+      if (isCorrect) {
+        fbEl.innerHTML = `
+          <div class="alert alert-success mb-0 py-2">
+            <strong><i class="bi bi-check-circle-fill me-1"></i> Jawaban Benar!</strong><br>
+            <small>${q.explanation}</small>
+          </div>
+        `;
+      } else {
+        fbEl.innerHTML = `
+          <div class="alert alert-danger mb-0 py-2">
+            <strong><i class="bi bi-x-circle-fill me-1"></i> Jawaban Kurang Tepat!</strong><br>
+            <small>${q.explanation}</small>
+          </div>
+        `;
+      }
+
+      // Hitung skor otomatis (skala 0 - 100)
+      const totalAnswered = Object.values(userQuizState.answered);
+      userQuizState.correctCount = totalAnswered.filter(a => a.isCorrect).length;
+      userQuizState.wrongCount = QUIZ_QUESTIONS.length - userQuizState.correctCount;
+      userQuizState.finalScore = Math.round((userQuizState.correctCount / QUIZ_QUESTIONS.length) * 100);
+
+      document.getElementById("liveScoreDisplay").textContent = userQuizState.finalScore;
+    }
+
+    function finishQuiz() {
+      const answeredCount = Object.keys(userQuizState.answered).length;
+      if (answeredCount < QUIZ_QUESTIONS.length) {
+        const confirmProceed = confirm(
+          `Kamu baru menjawab ${answeredCount} dari ${QUIZ_QUESTIONS.length} soal. Soal yang belum dijawab akan dihitung salah. Lanjutkan melihat hasil?`
+        );
+        if (!confirmProceed) return;
+      }
+
+      userQuizState.wrongCount = QUIZ_QUESTIONS.length - userQuizState.correctCount;
+      userQuizState.finalScore = Math.round((userQuizState.correctCount / QUIZ_QUESTIONS.length) * 100);
+
+      // Tampilkan data ke halaman Hasil Evaluasi
+      document.getElementById("resName").textContent = userQuizState.name;
+      document.getElementById("resClass").textContent = userQuizState.studentClass;
+      document.getElementById("resCorrect").textContent = userQuizState.correctCount;
+      document.getElementById("resWrong").textContent = userQuizState.wrongCount;
+      document.getElementById("resScore").textContent = userQuizState.finalScore;
+      document.getElementById("resKktpValue").textContent = appConfig.kktp;
+
+      const isTuntas = userQuizState.finalScore >= appConfig.kktp;
+      const statusBadge = document.getElementById("resStatusBadge");
+      const motivationBox = document.getElementById("resMotivationBox");
+
+      if (isTuntas) {
+        statusBadge.className = "badge bg-success fs-6 px-3 py-2";
+        statusBadge.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i> TUNTAS (Melampaui KKTP)`;
+        motivationBox.className = "alert alert-success col-lg-8 mx-auto mb-4 fw-medium";
+        motivationBox.innerHTML = userQuizState.finalScore >= 90
+          ? "<strong>Luar Biasa, Mumtaz!</strong> Pemahamanmu tentang ketentuan dan tata cara Shalat Jum'at sangat baik. Pertahankan dan amalkan dalam kehidupan sehari-hari!"
+          : "<strong>Alhamdulillah, Selamat!</strong> Kamu telah mencapai ketuntasan belajar materi Shalat Jum'at. Terus tingkatkan ketelitian dan semangat belajarmu!";
+      } else {
+        statusBadge.className = "badge bg-danger fs-6 px-3 py-2";
+        statusBadge.innerHTML = `<i class="bi bi-arrow-repeat me-1"></i> BELUM TUNTAS (Perlu Penguatan)`;
+        motivationBox.className = "alert alert-warning col-lg-8 mx-auto mb-4 fw-medium";
+        motivationBox.innerHTML = "<strong>Tetap Semangat!</strong> Jangan berkecil hati. Silakan baca kembali ringkasan materi atau ulangi simulasi tata cara Shalat Jum'at, lalu coba kerjakan kuis lagi!";
+      }
+
+      document.getElementById("sheetsSendAlert").classList.add("d-none");
+      showPage("hasil");
+    }
+
+    function resetQuiz() {
+      document.getElementById("quizContainer").classList.add("d-none");
+      document.getElementById("quizIntroBox").classList.remove("d-none");
+      showPage("kuis");
+    }
+
+    // =========================================================================
+    // INTEGRASI GOOGLE SHEETS (MENGIRIM HASIL EVALUASI KE GOOGLE APPS SCRIPT)
+    // =========================================================================
+    async function saveResultToSheets() {
+      const alertBox = document.getElementById("sheetsSendAlert");
+      const btnSave = document.getElementById("btnSaveSheets");
+
+      // 1. Cek Koneksi Internet
+      if (!navigator.onLine) {
+        alertBox.className = "alert alert-danger col-lg-8 mx-auto mb-3";
+        alertBox.innerHTML = `<i class="bi bi-wifi-off me-2"></i><strong>Koneksi internet tidak tersedia!</strong> Data evaluasi belum berhasil dikirim ke Google Sheets. Periksa jaringan internet Anda lalu klik tombol Simpan Hasil kembali.`;
+        alertBox.classList.remove("d-none");
+        return;
+      }
+
+      // 2. Cek Konfigurasi URL Apps Script
+      if (!appConfig.googleSheetsWebhookUrl) {
+        alertBox.className = "alert alert-warning col-lg-8 mx-auto mb-3";
+        alertBox.innerHTML = `<i class="bi bi-exclamation-triangle-fill me-2"></i><strong>URL Google Apps Script belum diatur!</strong> Guru perlu memasukkan URL Web App Google Apps Script pada tombol <em>Pengaturan Guru</em> di pojok kanan atas.`;
+        alertBox.classList.remove("d-none");
+        return;
+      }
+
+      // 3. Siapkan Payload Data
+      const payload = {
+        tanggal: new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }),
+        nama: userQuizState.name,
+        kelas: userQuizState.studentClass,
+        benar: userQuizState.correctCount,
+        salah: userQuizState.wrongCount,
+        nilai: userQuizState.finalScore
+      };
+
+      btnSave.disabled = true;
+      btnSave.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Mengirim Data...`;
+
+      try {
+        await fetch(appConfig.googleSheetsWebhookUrl, {
+          method: "POST",
+          mode: "no-cors", // Mengatasi kebijakan CORS Google Apps Script Web App
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        alertBox.className = "alert alert-success col-lg-8 mx-auto mb-3";
+        alertBox.innerHTML = `<i class="bi bi-cloud-check-fill me-2"></i><strong>Berhasil!</strong> Hasil evaluasi atas nama <strong>${payload.nama}</strong> (${payload.kelas}) telah dikirim ke Google Sheets guru.`;
+        alertBox.classList.remove("d-none");
+      } catch (error) {
+        alertBox.className = "alert alert-danger col-lg-8 mx-auto mb-3";
+        alertBox.innerHTML = `<i class="bi bi-wifi-off me-2"></i><strong>Gagal mengirim data!</strong> Terjadi gangguan jaringan atau koneksi internet terputus. Data belum berhasil dikirim.`;
+        alertBox.classList.remove("d-none");
+      } finally {
+        btnSave.disabled = false;
+        btnSave.innerHTML = `<i class="bi bi-cloud-upload-fill me-1"></i> SIMPAN HASIL KE GOOGLE SHEETS`;
+      }
+    }
+
+    // =========================================================================
+    // INISIALISASI SAAT HALAMAN DIMUAT
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      // Isi nilai awal pada modal pengaturan guru
+      document.getElementById("cfgKktp").value = appConfig.kktp;
+      document.getElementById("cfgDocsUrl").value = appConfig.googleDocsUrl;
+      document.getElementById("cfgSheetsWebhook").value = appConfig.googleSheetsWebhookUrl;
+      document.getElementById("cfgYoutubeUrl").value = appConfig.youtubeDefaultUrl;
+
+      // Muat video default
+      document.getElementById("youtubeUrlInput").value = appConfig.youtubeDefaultUrl;
+      updateYoutubeVideo();
+
+      // Render simulasi & aktivitas drag-drop
+      renderSimStep();
+      initDragDrop();
+    });
+  </script>
+</body>
+</html>
